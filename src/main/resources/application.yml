@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: crisol-empresas
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/crisol_empresas}
+    username: ${DB_USER:}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    clean-disabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: America/Lima
+  jackson:
+    time-zone: America/Lima
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
